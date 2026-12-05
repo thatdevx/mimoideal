@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Mimo Ideal – Crochê artesanal feito com amor. Bolsas, organizadores, acessórios e chaveiros personalizados, feitos à mão com carinho e significado.">
+  <meta name="keywords"
+    content="crochê artesanal, bolsas de crochê, chaveiros, organizadores, presentes artesanais, mimo ideal">
+  <meta name="author" content="Mimo Ideal">
+  <meta property="og:title" content="Mimo Ideal – Crochê artesanal feito com amor">
+  <meta property="og:description" content="Presentes feitos à mão, carregados de intenção, cuidado e significado.">
+  <meta property="og:type" content="website">
+  <title>Mimo Ideal – Crochê Artesanal</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- fonts google apis -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="navbar bg-white border-bottom border-areia sticky-top" style="z-index:1050;"
+      aria-label="Navegação principal">
+      <div class="container-fluid px-3 px-md-4">
+        <a class="navbar-brand brand-mimo me-auto" href="#" aria-label="Mimo Ideal">
+          <span>mimo</span>
+          <strong><span class="brand-dot" aria-hidden="true"></span>ideal</strong>
+        </a>
+        <ul class="navbar-nav d-none d-md-flex flex-row gap-4 me-4 mb-0">
+          <li class="nav-item"><a class="nav-link text-gray19" href="#produtos" style="font-size:.82rem;">Produtos</a>
+          </li>
+          <li class="nav-item"><a class="nav-link text-gray19" href="#sobre" style="font-size:.82rem;">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link text-gray19" href="#encomendas"
+              style="font-size:.82rem;">Encomendas</a></li>
+          <li class="nav-item"><a class="nav-link text-deer" href="https://wa.me/5511999999999" target="_blank"
+              rel="noopener" style="font-size:.82rem;"><i class="fab fa-whatsapp me-1"></i>WhatsApp</a></li>
+        </ul>
+        <button class="cart-btn-nav" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas"
+          aria-label="Abrir carrinho">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartBadge">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero text-center" aria-labelledby="hero-title">
+    <div class="container py-5">
+      <p class="hero-eyebrow mb-2">feito à mão · com amor</p>
+      <h1 id="hero-title" class="display-5 fw-bold text-gray19 mb-0">
+        Crochê artesanal<br><em class="text-deer">feito com amor</em>
+      </h1>
+      <div class="hero-divider" aria-hidden="true"></div>
+      <p class="lead text-gray19 opacity-75 mb-4" style="max-width:480px;margin:0 auto;">
+        Para mimar alguém especial ou a pessoa mais especial: <strong>você</strong>!
+      </p>
+    </div>
+  </section>
+
+  <!-- BUSCA -->
+  <section class="bg-white border-bottom border-areia py-2" aria-label="Busca de produtos">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-6">
+          <div class="input-group">
+            <span class="input-group-text bg-isabelline border-areia" style="border-radius:2px 0 0 2px;">
+              <i class="fas fa-search text-deer" style="font-size:.8rem;"></i>
+            </span>
+            <input id="searchInput" type="search" class="form-control form-control-mimo bg-isabelline border-areia"
+              placeholder="Buscar bolsas, chaveiros, organizadores…" aria-label="Buscar produtos"
+              oninput="filtrarProdutos()" style="border-radius:0 2px 2px 0;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <nav class="bg-white border-bottom border-areia py-2" aria-label="Filtro por categoria">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <button class="btn-cat active" onclick="setCategoria(this,'Todos')" aria-pressed="true">Todos</button>
+        <button class="btn-cat" onclick="setCategoria(this,'Bolsas')" aria-pressed="false">Bolsas</button>
+        <button class="btn-cat" onclick="setCategoria(this,'Organizadores')" aria-pressed="false">Organizadores</button>
+        <button class="btn-cat" onclick="setCategoria(this,'Acessorios')" aria-pressed="false">Acessórios</button>
+        <button class="btn-cat" onclick="setCategoria(this,'Chaveiros')" aria-pressed="false">Chaveiros</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PRODUTOS -->
+  <main>
+    <section class="py-5" id="produtos">
+      <div class="container">
+        <div class="text-center mb-4">
+          <p class="section-eyebrow">nossa coleção</p>
+          <h2 id="sectionTitle" class="text-gray19">Todos os Produtos</h2>
+          <div class="section-divider mx-auto mt-2" aria-hidden="true"></div>
+        </div>
+        <div class="row g-3" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="bg-white py-5" id="sobre">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-12 col-md-4 text-center">
+            <img src="imgs/logoPrincipal.png" alt="Criadora do Mimo Ideal trabalhando com crochê"
+              class="sobre-foto shadow-sm">
+          </div>
+          <div class="col-12 col-md-8">
+            <p class="section-eyebrow mb-1">nossa história</p>
+            <h2 class="text-gray19">O Mimo Ideal</h2>
+            <div class="section-divider mt-2 mb-3"></div>
+            <p class="fst-italic" style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--gray19);">O
+              Mimo Ideal nasceu da vontade de transformar carinho em algo que pudesse ser guardado, usado e lembrado.
+            </p>
+            <p class="text-muted" style="font-size:.92rem;line-height:1.85;">Eu não queria apenas entregar um presente.
+              Queria criar algo que carregasse significado, afeto e memória. Algo que não fosse colocado em uma gaveta e
+              esquecido. Algo que, ao ser visto ou usado, trouxesse de volta a lembrança de um momento especial.</p>
+            <p class="text-muted" style="font-size:.92rem;line-height:1.85;">Foi desse desejo que nasceu o Mimo Ideal.
+              Uma marca criada para oferecer presentes feitos à mão, carregados de intenção, cuidado e significado. E
+              que o mimo perfeito pode ser para alguém que você ama — ou para a pessoa mais especial: você.</p>
+            <a href="#encomendas" class="btn btn-mimo-outline px-4 py-2 mt-1">Fazer uma encomenda</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="py-5 bg-isabelline" id="depoimentos">
+      <div class="container">
+        <div class="text-center mb-4">
+          <p class="section-eyebrow">quem já recebeu</p>
+          <h2 class="text-gray19">O que dizem sobre o Mimo Ideal</h2>
+          <div class="section-divider mx-auto mt-2"></div>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card border-areia shadow-none h-100 p-3">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="depo-av fw-bold">A</div>
+                <div>
+                  <div class="fw-semibold" style="font-size:.82rem;">Ana Paula</div>
+                  <div class="text-deer" style="font-size:.72rem;">★★★★★</div>
+                </div>
+              </div>
+              <p class="text-muted mb-0" style="font-size:.78rem;line-height:1.6;">"Recebi a MiniBag como presente e me
+                apaixonei. A qualidade e o cuidado com cada detalhe são impressionantes!"</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card border-areia shadow-none h-100 p-3">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="depo-av fw-bold">C</div>
+                <div>
+                  <div class="fw-semibold" style="font-size:.82rem;">Carla Menezes</div>
+                  <div class="text-deer" style="font-size:.72rem;">★★★★★</div>
+                </div>
+              </div>
+              <p class="text-muted mb-0" style="font-size:.78rem;line-height:1.6;">"Comprei o kit escritório para minha
+                filha e ela adorou. Chegou lindo, bem embalado e cheio de carinho!"</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card border-areia shadow-none h-100 p-3">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="depo-av fw-bold">J</div>
+                <div>
+                  <div class="fw-semibold" style="font-size:.82rem;">Juliana Rocha</div>
+                  <div class="text-deer" style="font-size:.72rem;">★★★★★</div>
+                </div>
+              </div>
+              <p class="text-muted mb-0" style="font-size:.78rem;line-height:1.6;">"Os chaveiros são uma fofura! Comprei
+                de lembrança de casamento e todo mundo perguntou onde consegui."</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card border-areia shadow-none h-100 p-3">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="depo-av fw-bold">M</div>
+                <div>
+                  <div class="fw-semibold" style="font-size:.82rem;">Mariana Costa</div>
+                  <div class="text-deer" style="font-size:.72rem;">★★★★★</div>
+                </div>
+              </div>
+              <p class="text-muted mb-0" style="font-size:.78rem;line-height:1.6;">"Encomendei a tiara personalizada e
+                ficou exatamente como eu queria. Atendimento super atencioso!"</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENCOMENDAS -->
+    <section class="py-5 bg-areia" id="encomendas">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-8 col-lg-6">
+            <div class="text-center mb-4">
+              <p class="section-eyebrow">feito para você</p>
+              <h2 class="text-gray19">Encomendas Personalizadas</h2>
+              <div class="section-divider mx-auto mt-2 mb-3"></div>
+              <p class="text-muted" style="font-size:.88rem;">Tem algo em mente? Conte para a gente e criamos juntos o
+                mimo perfeito.</p>
+            </div>
+
+            <form id="encomendasForm" action="https://formspree.io/f/SEU_ID_AQUI" method="POST">
+              <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                  <label for="encNome" class="form-label fw-semibold" style="font-size:.78rem;">Nome</label>
+                  <input type="text" class="form-control form-control-mimo" id="encNome" name="nome"
+                    placeholder="Seu nome" required>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label for="encWhats" class="form-label fw-semibold" style="font-size:.78rem;">WhatsApp</label>
+                  <input type="tel" class="form-control form-control-mimo" id="encWhats" name="whatsapp"
+                    placeholder="(21) 99999-9999">
+                </div>
+                <div class="col-12">
+                  <label for="encDesc" class="form-label fw-semibold" style="font-size:.78rem;">Descrição</label>
+                  <textarea class="form-control form-control-mimo" id="encDesc" name="descricao" rows="4"
+                    placeholder="Descreva o que você tem em mente: produto, cores, tamanho, ocasião…"
+                    required></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-mimo w-100 py-2">Solicitar orçamento</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="py-5 bg-white" id="instagram">
+      <div class="container">
+        <div class="text-center mb-4">
+          <p class="section-eyebrow">siga a gente</p>
+          <h2>
+            <a href="#" target="_blank" rel="noopener"
+              class="text-gray19 text-decoration-none" onmouseover="this.style.color='var(--deer)'"
+              onmouseout="this.style.color=''">
+              <i class="fab fa-instagram me-2 text-deer"></i>@mimoideal_
+            </a>
+          </h2>
+          <div class="section-divider mx-auto mt-2 mb-3"></div>
+          <p class="text-muted" style="font-size:.85rem;">Acompanhe os lançamentos e bastidores no Instagram</p>
+        </div>
+
+        <!-- FOTOS -->
+        <div class="row g-2 justify-content-center">
+          <div class="col-6 col-sm-3">
+            <a href="#" target="_blank" rel="noopener" class="insta-item" aria-label="Ver post no Instagram">
+              <img src="imgs/inst-ChaveirinhoCachepôcomflorzinhas.jpg" alt="Crochê artesanal" loading="lazy">
+              <div class="insta-overlay"><i class="fab fa-instagram text-white fs-4"></i></div>
+            </a>
+          </div>
+          <div class="col-6 col-sm-3">
+            <a href="#" target="_blank" rel="noopener" class="insta-item" aria-label="Ver post no Instagram">
+              <img src="imgs/inst-chaveiroPersonalizado1.jpg" alt="Bolsa de crochê" loading="lazy">
+              <div class="insta-overlay"><i class="fab fa-instagram text-white fs-4"></i></div>
+            </a>
+          </div>
+          <div class="col-6 col-sm-3">
+            <a href="#" target="_blank" rel="noopener" class="insta-item" aria-label="Ver post no Instagram">
+              <img src="imgs/inst-Kitescritório1.jpg" alt="Chaveiro artesanal" loading="lazy">
+              <div class="insta-overlay"><i class="fab fa-instagram text-white fs-4"></i></div>
+            </a>
+          </div>
+          <div class="col-6 col-sm-3">
+            <a href="#" target="_blank" rel="noopener" class="insta-item" aria-label="Ver post no Instagram">
+              <img src="imgs/inst-kitOrganizador-CestoeCachepô.jpg" alt="Organizador de jóias" loading="lazy">
+              <div class="insta-overlay"><i class="fab fa-instagram text-white fs-4"></i></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-4" style="background:var(--gray19);">
+    <div class="container text-center">
+      <div class="footer-brand mb-2">
+        <span>mimo</span><strong>ideal</strong>
+      </div>
+      <p class="footer-phrase mb-0">
+        Viver, expressar, cuidar e lembrar: tudo começa quando você escolhe se presentear.<br>
+        <span style="font-size:.75rem;opacity:.4;">• Mimo Ideal © 2026</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- FLOATING BAR -->
+  <div class="floating-bar" id="floatingBar" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas" role="button"
+    tabindex="0" aria-label="Abrir carrinho">
+    <div class="fb-badge" id="fbBadge">0</div>
+    <div>
+      <div style="font-size:.82rem;font-weight:600;">Meu Carrinho</div>
+      <div id="fbSub" style="font-size:.68rem;opacity:.8;">0 itens</div>
+    </div>
+    <div id="fbTotal" class="ms-auto fw-bold" style="font-size:.9rem;">R$ 0,00</div>
+    <i class="fas fa-chevron-up" style="font-size:.78rem;opacity:.7;" aria-hidden="true"></i>
+  </div>
+
+  <!-- CARRINHO Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas" aria-labelledby="cartLabel"
+    style="width:340px;max-width:96vw;">
+
+    <div id="cartMainView">
+      <div class="offcanvas-header offcanvas-header-mimo">
+        <h5 class="offcanvas-title text-gray19" id="cartLabel" style="font-size:1rem;">
+          <i class="fas fa-shopping-bag me-2 text-deer"></i>
+          Meu Carrinho
+          <span id="cartCountBadge" class="badge ms-1" style="background:var(--deer);font-size:.68rem;">0</span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column gap-2">
+        <div id="emptyCart" class="d-flex flex-column align-items-center justify-content-center py-5 text-muted gap-2">
+          <i class="fas fa-shopping-bag" style="font-size:2.5rem;opacity:.2;"></i>
+          <p class="mb-0" style="font-size:.85rem;">Seu carrinho está vazio</p>
+        </div>
+        <div id="cartContent" class="d-none">
+          <div id="cartItemsList"></div>
+          <ul class="list-group list-group-flush bg-isabelline rounded-1 px-2 py-1 mt-3 mb-3">
+            <li class="list-group-item bg-transparent border-0 d-flex justify-content-between px-0 py-1 text-muted"
+              style="font-size:.8rem;">
+              <span>Subtotal</span><span id="summarySubtotal">R$ 0,00</span>
+            </li>
+            <li class="list-group-item bg-transparent d-flex justify-content-between px-0 pt-2 fw-bold text-gray19"
+              style="font-family:'Playfair Display',serif;font-size:.95rem;border-top:1px dashed var(--areia)!important;">
+              <span>Total</span><span id="summaryTotal">R$ 0,00</span>
+            </li>
+          </ul>
+          <label for="cartNome" class="form-label fw-semibold" style="font-size:.78rem;">Seu nome *</label>
+          <input type="text" class="form-control form-control-mimo mb-2" id="cartNome" placeholder="Nome completo">
+          <label for="cartWhats" class="form-label fw-semibold" style="font-size:.78rem;">WhatsApp</label>
+          <input type="tel" class="form-control form-control-mimo mb-3" id="cartWhats" placeholder="(21) 99999-9999">
+          <button class="btn btn-mimo w-100 py-2 d-flex align-items-center justify-content-center gap-2 fw-semibold"
+            onclick="irParaConfirmar()">
+            <i class="fas fa-check-circle"></i> Finalizar — <span id="checkoutTotal">R$ 0,00</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="confirmView" class="d-none flex-column h-100">
+      <div class="offcanvas-header offcanvas-header-mimo">
+        <h5 class="offcanvas-title text-gray19" style="font-size:1rem;">
+          <i class="fas fa-shopping-bag me-2 text-deer"></i>Meu Carrinho
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column align-items-center text-center gap-3">
+        <div style="font-size:3rem;">🧶</div>
+        <h4 class="text-gray19">Quase lá!</h4>
+        <p class="text-muted" style="font-size:.82rem;line-height:1.6;">Envie a mensagem para a loja pelo WhatsApp para
+          confirmar seu pedido.</p>
+        <div class="bg-isabelline rounded-1 p-3 w-100 text-start" id="confirmItems"></div>
+        <button class="btn w-100 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2 text-white"
+          style="background:#25D366;border:none;border-radius:2px;" onclick="enviarWA()">
+          <i class="fab fa-whatsapp"></i> Enviar pedido para a loja
+        </button>
+        <button class="btn btn-mimo-outline w-100 py-2 d-flex align-items-center justify-content-center gap-2"
+          onclick="copiarPedido()">
+          <i class="fas fa-copy"></i> Copiar mensagem
+        </button>
+        <button class="btn btn-link p-0 text-deer" style="font-size:.78rem;" onclick="voltarCarrinho()">← Voltar ao
+          carrinho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="position-fixed bottom-0 start-50 translate-middle-x mb-5 pb-3" style="z-index:1080;" aria-live="polite"
+    aria-atomic="true">
+    <div id="mainToast" class="toast align-items-center border-0 px-1" role="alert" data-bs-delay="2200">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold" id="toastBody"></div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- Custom JS -->
+  <script src="js/produtos.js"></script>
+  <script src="js/app.js"></script>
+  
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+</body>
+</html>
